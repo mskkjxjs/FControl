@@ -26,7 +26,32 @@
                 <StackPanel Spacing="18">
                     <TextBlock Style="{StaticResource SubtitleTextBlockStyle}" Text="显示与浮层" />
                     <StackPanel Spacing="6">
-                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="提示浮层持续时间" />
+                        <Grid ColumnSpacing="16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel VerticalAlignment="Center" Spacing="4">
+                                <TextBlock x:Name="VolumeDurationText" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                <TextBlock
+                                    Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                    Text="调节音量或切换静音时，音量条只在当前窗口所在屏幕的右下角显示。"
+                                    TextWrapping="Wrap" />
+                            </StackPanel>
+                            <Button Grid.Column="1" Content="预览音量条" Click="PreviewVolumeButton_Click" />
+                        </Grid>
+                        <Slider
+                            x:Name="VolumeOverlayDurationSlider"
+                            AutomationProperties.Name="音量条停留时间（秒）"
+                            Maximum="3"
+                            Minimum="0.2"
+                            SmallChange="0.1"
+                            StepFrequency="0.1"
+                            Value="0.8"
+                            ValueChanged="OverlaySlider_ValueChanged" />
+                    </StackPanel>
+                    <StackPanel Spacing="6">
+                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="亮度与脚本提示持续时间" />
                         <Slider
                             x:Name="OverlayDurationSlider"
                             Header="1–10 秒"
@@ -39,7 +64,7 @@
                     </StackPanel>
 
                     <StackPanel Spacing="6">
-                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="提示浮层透明度" />
+                        <TextBlock Style="{StaticResource BodyStrongTextBlockStyle}" Text="浮层不透明度（含音量条）" />
                         <Slider
                             x:Name="OverlayOpacitySlider"
                             Header="20%–100%"

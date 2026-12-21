@@ -85,9 +85,7 @@ public sealed class HotKeyActionService
         return mapping.Action switch
         {
             HotKeyAction.Disabled => ControlActionResult.Success("已禁用"),
-            HotKeyAction.VolumeDown => ExecuteSystemVolumeKey(HotKeyAction.VolumeDown),
-            HotKeyAction.VolumeUp => ExecuteSystemVolumeKey(HotKeyAction.VolumeUp),
-            HotKeyAction.MuteToggle => ExecuteSystemVolumeKey(HotKeyAction.MuteToggle),
+            HotKeyAction.VolumeDown or HotKeyAction.VolumeUp or HotKeyAction.MuteToggle => ExecuteVolume(mapping.Action),
             HotKeyAction.MediaPlayPause or
                 HotKeyAction.MediaPrevious or
                 HotKeyAction.MediaNext or
@@ -187,22 +185,23 @@ public sealed class HotKeyActionService
         return true;
     }
 
-    private ControlActionResult ExecuteSystemVolumeKey(HotKeyAction action)
+    private ControlActionResult ExecuteVolume(HotKeyAction action)
     {
+        var step = _configurationService.Current.VolumeStepPercent;
         var result = action switch
         {
-            HotKeyAction.VolumeDown => _volumeService.SendVolumeDownKey(),
-            HotKeyAction.VolumeUp => _volumeService.SendVolumeUpKey(),
-            HotKeyAction.MuteToggle => _volumeService.SendMuteKey(),
+            HotKeyAction.VolumeDown => _volumeService.ChangeVolumeByPercent(-step),
+            HotKeyAction.VolumeUp => _volumeService.ChangeVolumeByPercent(step),
+            HotKeyAction.MuteToggle => _volumeService.ToggleMute(),
             _ => VolumeControlResult.Failure($"不是音量动作：{action}")
         };
 
         return result.Succeeded
             ? ControlActionResult.Success(
-                result.IsMuted ? $"系统音量键已发送：静音，音量 {result.VolumePercent}%" : $"系统音量键已发送：音量 {result.VolumePercent}%",
+                result.IsMuted ? $"已静音，音量 {result.VolumePercent}%" : $"音量 {result.VolumePercent}%",
                 result.VolumePercent,
                 result.IsMuted)
-            : ControlActionResult.Failure($"系统音量键发送失败：{result.Message}");
+            : ControlActionResult.Failure($"音量控制失败：{result.Message}");
     }
 
     private ControlActionResult ExecuteBrightness(int deltaPercent)

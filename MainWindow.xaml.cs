@@ -167,6 +167,19 @@ public sealed partial class MainWindow : Window
 
     private void ShowActionStatus(ActionExecutedEventArgs e)
     {
+        if (e.Mapping.Action is HotKeyAction.VolumeDown or HotKeyAction.VolumeUp or HotKeyAction.MuteToggle)
+        {
+            if (e.Result.Succeeded && e.Result.LevelPercent is { } volume)
+            {
+                AppServices.VolumeOverlay.Show(volume, e.Result.IsMuted == true);
+            }
+            else
+            {
+                GetOverlayWindow().Show(e);
+            }
+            return;
+        }
+
         if (e.Mapping.Action is HotKeyAction.BrightnessDown or HotKeyAction.BrightnessUp)
         {
             GetOverlayWindow().Show(e);
@@ -239,6 +252,7 @@ public sealed partial class MainWindow : Window
             AppServices.RequestExit = null;
             BackgroundPerformanceService.LeaveBackgroundMode();
             _hotKeys.Dispose();
+            AppServices.VolumeOverlay.Hide();
             _overlayWindow?.Dispose();
             _desktopKeyMappingWindow?.Dispose();
             _trayIcon?.Dispose();

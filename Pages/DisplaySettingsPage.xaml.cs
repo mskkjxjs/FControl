@@ -23,6 +23,8 @@ public sealed partial class DisplaySettingsPage : Page
     {
         _isLoading = true;
         OverlayDurationSlider.Value = _configurationService.Current.OverlayDurationSeconds;
+        VolumeOverlayDurationSlider.Value = _configurationService.Current.VolumeOverlayDurationSeconds;
+        UpdateVolumeDurationText();
         OverlayOpacitySlider.Value = _configurationService.Current.OverlayOpacityPercent;
         BrightnessStepNumberBox.Value = _configurationService.Current.BrightnessStepPercent;
         VolumeStepNumberBox.Value = _configurationService.Current.VolumeStepPercent;
@@ -38,7 +40,20 @@ public sealed partial class DisplaySettingsPage : Page
 
         _configurationService.SetOverlaySettings(
             ClampOverlayDuration(OverlayDurationSlider.Value, _configurationService.Current.OverlayDurationSeconds),
+            VolumeOverlayDurationSlider.Value,
             ClampOverlayOpacity(OverlayOpacitySlider.Value, _configurationService.Current.OverlayOpacityPercent));
+        UpdateVolumeDurationText();
+    }
+
+    private void UpdateVolumeDurationText()
+    {
+        VolumeDurationText.Text = $"音量条停留时间　{_configurationService.Current.VolumeOverlayDurationSeconds:0.0} 秒";
+    }
+
+    private void PreviewVolumeButton_Click(object sender, Microsoft.UI.Xaml.RoutedEventArgs e)
+    {
+        var volume = SystemVolumeService.GetCurrentVolume();
+        AppServices.VolumeOverlay.Show(volume.Succeeded ? volume.VolumePercent : 50, volume.IsMuted);
     }
 
     private void ControlStepNumberBox_ValueChanged(NumberBox sender, NumberBoxValueChangedEventArgs args)

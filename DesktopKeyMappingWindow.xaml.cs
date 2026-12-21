@@ -33,9 +33,6 @@ public sealed partial class DesktopKeyMappingWindow : Window
     private const uint DwmwaColorNone = 0xFFFFFFFE;
     private const uint SwpNoActivate = 0x0010;
     private const uint SwpShowWindow = 0x0040;
-    private const uint UlwAlpha = 0x00000002;
-    private const byte AcSrcOver = 0x00;
-    private const byte AcSrcAlpha = 0x01;
     private const int WmLButtonDown = 0x0201;
     private const int WmLButtonUp = 0x0202;
     private const int WmMouseMove = 0x0200;
@@ -186,7 +183,7 @@ public sealed partial class DesktopKeyMappingWindow : Window
             DrawContent(graphics, width, height);
         }
 
-        ApplyBitmap(bitmap, _bounds.X, _bounds.Y);
+        LayeredWindowBitmap.Apply(_nativeHwnd, bitmap, _bounds.X, _bounds.Y);
     }
 
     private void DrawContent(Graphics graphics, int width, int height)
@@ -442,35 +439,6 @@ public sealed partial class DesktopKeyMappingWindow : Window
         _configurationService.SetDesktopKeyMappingDisplayConfig(config);
     }
 
-    private void ApplyBitmap(Bitmap bitmap, int x, int y)
-    {
-        var screenDc = nint.Zero;
-        var memoryDc = nint.Zero;
-        var bitmapHandle = nint.Zero;
-        var oldBitmap = nint.Zero;
-
-        try
-        {
-            screenDc = GetDC(0);
-            memoryDc = CreateCompatibleDC(screenDc);
-            bitmapHandle = bitmap.GetHbitmap(DrawingColor.FromArgb(0));
-            oldBitmap = SelectObject(memoryDc, bitmapHandle);
-
-            var destination = new NativePoint { X = x, Y = y };
-            var size = new NativeSize { Cx = bitmap.Width, Cy = bitmap.Height };
-            var source = new NativePoint { X = 0, Y = 0 };
-            var blend = new BlendFunction { BlendOp = AcSrcOver, BlendFlags = 0, SourceConstantAlpha = 255, AlphaFormat = AcSrcAlpha };
-            _ = UpdateLayeredWindow(_nativeHwnd, screenDc, ref destination, ref size, memoryDc, ref source, 0, ref blend, UlwAlpha);
-        }
-        finally
-        {
-            if (oldBitmap != nint.Zero && memoryDc != nint.Zero) _ = SelectObject(memoryDc, oldBitmap);
-            if (bitmapHandle != nint.Zero) _ = DeleteObject(bitmapHandle);
-            if (memoryDc != nint.Zero) _ = DeleteDC(memoryDc);
-            if (screenDc != nint.Zero) _ = ReleaseDC(0, screenDc);
-        }
-    }
-
     private static nint CreateNativeWindow()
     {
         RegisterNativeWindowClass();
@@ -627,21 +595,11 @@ public sealed partial class DesktopKeyMappingWindow : Window
     [DllImport("user32.dll", SetLastError = true)] private static extern bool ReleaseCapture();
     [DllImport("user32.dll")] private static extern nint LoadCursor(nint hInstance, int lpCursorName);
     [DllImport("user32.dll")] private static extern nint SetCursor(nint hCursor);
-    [DllImport("user32.dll")] private static extern nint GetDC(nint hWnd);
-    [DllImport("user32.dll")] private static extern int ReleaseDC(nint hWnd, nint hdc);
-    [DllImport("gdi32.dll")] private static extern nint CreateCompatibleDC(nint hdc);
-    [DllImport("gdi32.dll")] private static extern bool DeleteDC(nint hdc);
-    [DllImport("gdi32.dll")] private static extern nint SelectObject(nint hdc, nint hgdiobj);
-    [DllImport("gdi32.dll")] private static extern bool DeleteObject(nint hObject);
-    [DllImport("user32.dll", SetLastError = true)] private static extern bool UpdateLayeredWindow(nint hwnd, nint hdcDst, ref NativePoint pptDst, ref NativeSize psize, nint hdcSrc, ref NativePoint pptSrc, uint crKey, ref BlendFunction pblend, uint dwFlags);
     [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)] private static extern nint GetModuleHandle(string? lpModuleName);
     [DllImport("dwmapi.dll", SetLastError = true)] private static extern int DwmSetWindowAttribute(nint hwnd, int dwAttribute, ref int pvAttribute, int cbAttribute);
 
     private delegate nint NativeWndProc(nint hwnd, uint message, nuint wParam, nint lParam);
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] private struct WindowClassEx { public uint CbSize; public uint Style; public nint LpfnWndProc; public int CbClsExtra; public int CbWndExtra; public nint HInstance; public nint HIcon; public nint HCursor; public nint HbrBackground; public string? LpszMenuName; public string LpszClassName; public nint HIconSm; }
-    [StructLayout(LayoutKind.Sequential)] private struct NativePoint { public int X; public int Y; }
-    [StructLayout(LayoutKind.Sequential)] private struct NativeSize { public int Cx; public int Cy; }
-    [StructLayout(LayoutKind.Sequential, Pack = 1)] private struct BlendFunction { public byte BlendOp; public byte BlendFlags; public byte SourceConstantAlpha; public byte AlphaFormat; }
     private enum PointerOperation { None, Drag, Resize }
     private enum PressedButton { None, Lock, Close }
     private enum ResizeHit { None, Left, Right, Top, Bottom, TopLeft, TopRight, BottomLeft, BottomRight }

@@ -9,6 +9,7 @@ public sealed class AppConfiguration
     public List<ScriptRunResult> RecentScriptRuns { get; set; } = [];
     public bool ScriptSafetyWarningAccepted { get; set; }
     public double OverlayDurationSeconds { get; set; } = 3;
+    public double VolumeOverlayDurationSeconds { get; set; } = 0.8;
     public int OverlayOpacityPercent { get; set; } = 80;
     public int BrightnessStepPercent { get; set; } = 5;
     public int VolumeStepPercent { get; set; } = 2;

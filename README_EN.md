@@ -36,7 +36,8 @@ Many keyboards — especially compact or mechanical ones — lack dedicated medi
 - **F1–F12 global hotkeys** — System-wide response from the background; each key is remappable
 - **Custom combo hotkeys** — `Ctrl` / `Alt` / `Shift` / `Win` + any key to trigger scripts or commands
 - **Script execution engine** — 6 script types: Windows Shell, PowerShell, Bash, Python, Node.js, external programs
-- **Fluent Design overlay** — Semi-transparent overlay in the top-left corner with fade-in/fade-out animations for real-time feedback
+- **Volume bar** — FControl volume and mute shortcuts adjust the default output device directly. A single click-through bar appears in the bottom-right corner of the active window's display, clear of the taskbar. It disappears 0.8 seconds after the last keypress. In Display Settings you can preview it and adjust the duration (0.2–3 seconds), opacity and volume step.
+- **Brightness and script notifications** — The top-left overlay keeps its own duration and fade animations.
 - **System tray resident** — Minimizes to tray on close; quick-access tray menu
 - **DDC/CI brightness control** — Directly controls supported external monitors with detection and troubleshooting guidance
 - **Runtime detection** — Auto-detects Python, Node.js paths and versions, with manual override
@@ -102,6 +103,8 @@ FControl/
 ├── App.xaml(.cs)                # App entry & lifecycle
 ├── MainWindow.xaml(.cs)         # Main window (NavigationView)
 ├── ActionOverlayWindow.xaml(.cs)   # Overlay feedback window
+├── VolumeOverlay.cs          # Volume bar on the active window's display
+├── LayeredWindowBitmap.cs    # Shared rendering for the volume bar and desktop mapping
 ├── DesktopKeyMappingWindow.xaml(.cs)  # Desktop mapping overlay
 ├── CustomHotkeyEditorWindow.xaml(.cs)  # Hotkey editor window
 ├── Models/

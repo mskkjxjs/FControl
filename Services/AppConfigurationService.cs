@@ -76,9 +76,10 @@ public sealed class AppConfigurationService
         Save();
     }
 
-    public void SetOverlaySettings(double durationSeconds, int opacityPercent)
+    public void SetOverlaySettings(double durationSeconds, double volumeDurationSeconds, int opacityPercent)
     {
         Current.OverlayDurationSeconds = durationSeconds;
+        Current.VolumeOverlayDurationSeconds = volumeDurationSeconds;
         Current.OverlayOpacityPercent = opacityPercent;
         Current = Normalize(Current);
         Save();
@@ -166,6 +167,9 @@ public sealed class AppConfigurationService
         normalized.OverlayDurationSeconds = config.OverlayDurationSeconds <= 0
             ? normalized.OverlayDurationSeconds
             : Math.Clamp(Math.Round(config.OverlayDurationSeconds * 2, MidpointRounding.AwayFromZero) / 2, 1, 10);
+        normalized.VolumeOverlayDurationSeconds = config.VolumeOverlayDurationSeconds > 0
+            ? Math.Clamp(Math.Round(config.VolumeOverlayDurationSeconds, 1, MidpointRounding.AwayFromZero), 0.2, 3)
+            : normalized.VolumeOverlayDurationSeconds;
         normalized.OverlayOpacityPercent = config.OverlayOpacityPercent <= 0
             ? normalized.OverlayOpacityPercent
             : Math.Clamp(config.OverlayOpacityPercent, 20, 100);

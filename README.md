@@ -36,7 +36,8 @@
 - **F1–F12 全局热键** — 后台运行，全系统响应，支持自定义映射每个按键的动作
 - **自定义组合快捷键** — `Ctrl` / `Alt` / `Shift` / `Win` + 任意键，触发本地脚本或命令
 - **脚本执行引擎** — 支持 6 种执行类型：Windows Shell、PowerShell、Bash、Python、Node.js、外部程序
-- **Fluent Design 浮层** — 左上角半透明浮层实时反馈音量/亮度/媒体状态，支持渐现渐隐动画
+- **音量条** — FControl 的音量和静音热键直接控制默认输出设备，音量条只显示在前台窗口所在屏幕的右下角，避开任务栏，不抢焦点。最后一次按键后默认停留 0.8 秒。在「显示设置」中可预览并调节停留时间（0.2–3 秒）、不透明度和音量步进。
+- **亮度和脚本提示** — 左上角半透明浮层，支持渐现渐隐动画，停留时间与音量条分开设置
 - **系统托盘驻留** — 关闭窗口后自动转入托盘后台运行，托盘菜单快捷操作
 - **DDC/CI 亮度控制** — 直接调节支持 DDC/CI 的外接显示器（HDMI/DP），含检测与排查指引
 - **运行环境检测** — 自动检测 Python、Node.js 等运行环境路径与版本，支持手动配置
@@ -102,6 +103,8 @@ FControl/
 ├── App.xaml(.cs)             # 应用入口与生命周期
 ├── MainWindow.xaml(.cs)      # 主窗口 (NavigationView)
 ├── ActionOverlayWindow.xaml(.cs)  # 浮层提示窗口
+├── VolumeOverlay.cs          # 跟随前台窗口的音量条
+├── LayeredWindowBitmap.cs    # 音量条和桌面映射浮窗共用的分层窗口绘制
 ├── DesktopKeyMappingWindow.xaml(.cs)  # 桌面映射浮窗
 ├── CustomHotkeyEditorWindow.xaml(.cs)  # 快捷键编辑窗口
 ├── Models/
