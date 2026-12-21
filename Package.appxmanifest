@@ -9,14 +9,14 @@
 
   <Identity
     Name="FControl"
-    Publisher="CN=biubiutata"
-    Version="1.0.7.2" />
+    Publisher="CN=mskkjxjs"
+    Version="1.7.0.1" />
 
   <mp:PhoneIdentity PhoneProductId="AB5B7B2B-9FC2-49EF-BD7B-D595E92E51EC" PhonePublisherId="00000000-0000-0000-0000-000000000000"/>
 
   <Properties>
     <DisplayName>FControl</DisplayName>
-    <PublisherDisplayName>biubiutata</PublisherDisplayName>
+    <PublisherDisplayName>mskkjxjs</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
 

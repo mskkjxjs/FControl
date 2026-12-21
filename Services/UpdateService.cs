@@ -9,8 +9,9 @@ namespace FControl.Services;
 
 public static class UpdateService
 {
-    private const string RepositoryUrl = "https://github.com/biubiutata/FControl";
-    private const string LatestReleaseApiUrl = "https://api.github.com/repos/biubiutata/FControl/releases/latest";
+    private const string Repository = "mskkjxjs/FControl";
+    private const string RepositoryUrl = "https://github.com/" + Repository;
+    private const string LatestReleaseApiUrl = "https://api.github.com/repos/" + Repository + "/releases/latest";
     private const string ReleasesUrl = RepositoryUrl + "/releases";
     private static readonly HttpClient HttpClient = new();
     private static readonly Regex VersionRegex = new(@"\d+(?:\.\d+){0,3}", RegexOptions.Compiled);
@@ -166,7 +167,7 @@ public static class UpdateService
             return informationalVersion.Split('+')[0];
         }
 
-        return typeof(App).Assembly.GetName().Version?.ToString(3) ?? "dev";
+        return typeof(App).Assembly.GetName().Version?.ToString() ?? "dev";
     }
 
     public static string GetInstallerArchName()
@@ -210,7 +211,8 @@ public static class UpdateService
             foreach (var asset in assets.EnumerateArray())
             {
                 var assetName = GetJsonProperty(asset, "name");
-                if (!string.IsNullOrWhiteSpace(assetName) && assetName.Contains(archName, StringComparison.OrdinalIgnoreCase))
+                if (assetName.StartsWith("FControl-", StringComparison.OrdinalIgnoreCase) &&
+                    assetName.EndsWith($"-{archName}-Setup.exe", StringComparison.OrdinalIgnoreCase))
                 {
                     installerUrl = GetJsonProperty(asset, "browser_download_url");
                     break;

@@ -11,6 +11,8 @@
 
 ## Overview
 
+This is a fork of [biubiutata/FControl](https://github.com/biubiutata/FControl). Starting with 1.7.0.1, the app checks [mskkjxjs/FControl](https://github.com/mskkjxjs/FControl/releases/latest) for updates. To switch from the original build, exit FControl from the system tray and install this fork manually once. Your settings are preserved.
+
 Many keyboards — especially compact or mechanical ones — lack dedicated media keys, forcing you to reach for the mouse just to adjust volume or skip a track. **FControl** repurposes your F1–F12 keys for system control and lets you bind custom hotkeys to run local scripts, all with real-time Fluent Design visual feedback.
 
 ### What it does
@@ -56,14 +58,14 @@ Many keyboards — especially compact or mechanical ones — lack dedicated medi
 
 ### Install
 
-Download the `FControl-*-Setup.exe` matching your system architecture from the [Releases](https://github.com/biubiutata/fcontrol/releases) page and follow the setup wizard. The installer lets you choose the target drive and installation directory.
+Download the `FControl-*-Setup.exe` matching your system architecture from the [Releases](https://github.com/mskkjxjs/FControl/releases/latest) page and follow the setup wizard. The installer lets you choose the target drive and installation directory.
 
 ### Build
 
 ```bash
 # Clone the repo
-git clone https://github.com/biubiutata/fcontrol.git
-cd fcontrol
+git clone https://github.com/mskkjxjs/FControl.git
+cd FControl
 
 # Build
 dotnet build FControl.sln

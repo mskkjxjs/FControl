@@ -11,6 +11,8 @@
 
 ## 简介
 
+本项目基于 [biubiutata/FControl](https://github.com/biubiutata/FControl)。从 1.7.0.1 起，应用会在 [mskkjxjs/FControl](https://github.com/mskkjxjs/FControl/releases/latest) 检查更新。从原版切换时，请先从托盘退出 FControl，再手动安装本仓库的版本，已有设置会保留。
+
 很多键盘（尤其是紧凑布局或机械键盘）没有独立的多媒体控制键，调节音量、亮度或切歌时得频繁用鼠标操作任务栏。**FControl** 把 F1–F12 复用为专用的系统控制键，同时支持自定义组合快捷键来执行本地脚本，所有操作都伴随 Fluent Design 风格的浮层视觉反馈。
 
 ### 核心能力
@@ -56,14 +58,14 @@
 
 ### 安装
 
-从 [Releases](https://github.com/biubiutata/fcontrol/releases) 页面下载匹配系统架构的 `FControl-*-Setup.exe`，双击后按安装向导安装。安装过程中可点击“浏览”选择安装磁盘和目录。
+从 [Releases](https://github.com/mskkjxjs/FControl/releases/latest) 页面下载匹配系统架构的 `FControl-*-Setup.exe`，双击后按安装向导安装。安装过程中可点击“浏览”选择安装磁盘和目录。
 
 ### 构建
 
 ```bash
 # 克隆仓库
-git clone https://github.com/biubiutata/fcontrol.git
-cd fcontrol
+git clone https://github.com/mskkjxjs/FControl.git
+cd FControl
 
 # 构建项目
 dotnet build FControl.sln

@@ -1,7 +1,8 @@
 #define MyAppName "FControl"
-#define MyAppPublisher "biubiutata"
+#define MyAppPublisher "mskkjxjs"
+#define MyAppURL "https://github.com/mskkjxjs/FControl"
 #ifndef MyAppVersion
-#define MyAppVersion "1.0.7.2"
+#define MyAppVersion "1.7.0.1"
 #endif
 #ifndef SourceDir
 #define SourceDir "..\artifacts\installer-publish\win-x64"
@@ -19,6 +20,8 @@ AppId={{7222A32D-CF3D-4E32-A2B4-FD93E0C8859C}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
+AppPublisherURL={#MyAppURL}
+AppUpdatesURL={#MyAppURL}/releases/latest
 DefaultDirName={code:GetDefaultDirName}
 DefaultGroupName={#MyAppName}
 DisableDirPage=no
@@ -57,11 +60,11 @@ Name: "{autodesktop}\FControl"; Filename: "{app}\FControl.exe"; IconFilename: "{
 Filename: "{app}\FControl.exe"; Description: "{cm:LaunchProgram,FControl}"; Flags: nowait postinstall skipifsilent
 
 [Registry]
-Root: HKA; Subkey: "Software\biubiutata\FControl"; ValueType: string; ValueName: "InstallPath"; ValueData: "{app}"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\{#MyAppPublisher}\FControl"; ValueType: string; ValueName: "InstallPath"; ValueData: "{app}"; Flags: uninsdeletekey
 
 [Code]
 const
-  AppRegKey = 'Software\biubiutata\FControl';
+  AppRegKey = 'Software\{#MyAppPublisher}\FControl';
   AppRegValue = 'InstallPath';
   AppUninstallKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{7222A32D-CF3D-4E32-A2B4-FD93E0C8859C}_is1';
 

@@ -29,7 +29,6 @@
                         <HyperlinkButton
                             x:Name="RepositoryLinkButton"
                             Click="RepositoryLinkButton_Click"
-                            Content="https://github.com/biubiutata/FControl"
                             Padding="0" />
                     </StackPanel>
                     <TextBlock Text="定位：将 F1–F12 与自定义组合键转换为全局系统控制和本地脚本入口。" TextWrapping="Wrap" />
