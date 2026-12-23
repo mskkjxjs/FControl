@@ -14,12 +14,6 @@ public sealed class SystemVolumeService
             endpoint.GetMasterVolumeLevelScalar(out var current);
             var next = Math.Clamp(current + deltaPercent / 100f, 0f, 1f);
             endpoint.SetMasterVolumeLevelScalar(next, 0);
-
-            endpoint.GetMute(out var muted);
-            if (muted)
-            {
-                endpoint.SetMute(false, 0);
-            }
         });
     }
 

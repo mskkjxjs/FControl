@@ -38,7 +38,7 @@ Many keyboards — especially compact or mechanical ones — lack dedicated medi
 - **F1–F12 global hotkeys** — System-wide response from the background; each key is remappable
 - **Custom combo hotkeys** — `Ctrl` / `Alt` / `Shift` / `Win` + any key to trigger scripts or commands
 - **Script execution engine** — 6 script types: Windows Shell, PowerShell, Bash, Python, Node.js, external programs
-- **Volume bar** — FControl volume and mute shortcuts adjust the default output device directly. A single click-through bar appears in the bottom-right corner of the active window's display, clear of the taskbar. It disappears 0.8 seconds after the last keypress. In Display Settings you can preview it and adjust the duration (0.2–3 seconds), opacity and volume step.
+- **Volume bar** — FControl volume and mute shortcuts adjust the default output device directly. Changing the volume while muted keeps the device muted. Use the mute toggle (F10 by default) to hear the new volume. A single click-through bar appears in the bottom-right corner of the active window's display, clear of the taskbar. It disappears 0.8 seconds after the last keypress. In Display Settings you can preview it and adjust the duration (0.2–3 seconds), opacity and volume step.
 - **Brightness and script notifications** — The top-left overlay keeps its own duration and fade animations.
 - **System tray resident** — Minimizes to tray on close; quick-access tray menu
 - **DDC/CI brightness control** — Directly controls supported external monitors with detection and troubleshooting guidance
